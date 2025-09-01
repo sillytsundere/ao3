@@ -298,7 +298,7 @@ class Work(object):
             'stats': {
                 'published': str(self.published),
                 'words': self.words,
-                # TODO: chapters
+                'chapters': self.chapters,
                 'comments': self.comments,
                 'kudos': self.kudos,
                 'bookmarks': self.bookmarks,
