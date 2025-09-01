@@ -202,7 +202,7 @@ class Work(object):
     @property
     def words(self):
         """The number of words in this work."""
-        return int(self._lookup_stat('words', 0))
+        return int(self._lookup_stat('words', 0).replace(',',''))
     
     @property
     def chapters(self):
@@ -214,12 +214,12 @@ class Work(object):
     @property
     def comments(self):
         """The number of comments on this work."""
-        return int(self._lookup_stat('comments', 0))
+        return int(self._lookup_stat('comments', 0).replace(',',''))
 
     @property
     def kudos(self):
         """The number of kudos on this work."""
-        return int(self._lookup_stat('kudos', 0))
+        return int(self._lookup_stat('kudos', 0).replace(',',''))
 
     @property
     def kudos_left_by(self):
@@ -268,12 +268,12 @@ class Work(object):
         #
         # It might be nice to follow that page and get a list of who has
         # bookmarked this, but for now just return the number.
-        return int(self._lookup_stat('bookmarks').contents[0])
+        return int(self._lookup_stat('bookmarks').contents[0].replace(',',''))
 
     @property
     def hits(self):
         """The number of hits this work has received."""
-        return int(self._lookup_stat('hits', 0))
+        return int(self._lookup_stat('hits', 0).replace(',',''))
 
     def json(self, *args, **kwargs):
         """Provide a complete representation of the work in JSON.
