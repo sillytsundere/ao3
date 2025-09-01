@@ -203,6 +203,13 @@ class Work(object):
     def words(self):
         """The number of words in this work."""
         return int(self._lookup_stat('words', 0))
+    
+    @property
+    def chapters(self):
+        """The number of chapters in this work. Returned as a string in the format from AO3. 'Posted/Total'."""
+        value = self._lookup_stat('chapters')
+        value = str(value) if value is not None else '0/0'
+        return value
 
     @property
     def comments(self):
